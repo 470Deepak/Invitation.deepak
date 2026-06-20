@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riya ❤️ Deepak - Date Invitation</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+.container{
+    width:100%;
+    max-width:500px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+}
+.hidden{
+    display:none;
+}
+h1,h2,h3{
+    color:#ff4d6d;
+}
+p{
+    margin:15px 0;
+}
+button{
+    border:none;
+    padding:14px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    margin:10px;
+}
+.primary{
+    background:#ff4d6d;
+    color:white;
+}
+.secondary{
+    background:#ececec;
+}
+#noBtn{
+    position:absolute;
+}
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+    margin-top:20px;
+}
+.day{
+    background:#ffe5ec;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+}
+.day.selected{
+    background:#ff4d6d;
+    color:white;
+}
+.food-item{
+    display:block;
+    text-align:left;
+    margin:12px 0;
+}
+#card{
+    background:linear-gradient(135deg,#ffccd5,#fff0f3);
+    border-radius:20px;
+    padding:25px;
+    margin-top:20px;
+}
+.hearts{
+    position:fixed;
+    animation:float 7s linear infinite;
+    color:white;
+    pointer-events:none;
+}
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h1>Riya ❤️</h1>
+    <p>Can you go on a date with me? 🥺❤️</p>
+    <button class="primary" id="yesBtn">
+        Yes ❤️
+    </button>
+    <button class="secondary" id="noBtn">
+        No 😢
+    </button>
+</div>
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+    <h2>Riya, choose our special date 💕</h2>
+    <h3>June 2026</h3>
+    <div class="calendar" id="calendar"></div>
+    <button class="primary hidden" id="nextDate">
+        Next ➜
+    </button>
+</div>
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+    <h2>Riya, what should we eat? 😋</h2>
+    <div id="foods"></div>
+    <button class="primary" id="bookBtn">
+        Book Our Date ❤️
+    </button>
+</div>
+<!-- PAGE 4 -->
+<div class="container hidden" id="page4">
+    <h1>🎉 DATE BOOKED 🎉</h1>
+    <div id="card">
+        <h2>💌 DATE INVITATION 💌</h2>
+        <h3>Riya ❤️ Deepak</h3>
+        <p id="cardDate"></p>
+        <p id="cardFood"></p>
+        <p>
+            Thank you for saying Yes ❤️<br>
+            I can't wait to spend this special day with you.
+        </p>
+        <p><b>With Love,<br>Deepak ❤️</b></p>
+    </div>
+    <br>
+    <button class="primary" onclick="downloadCard()">
+        Download Invitation Card
+    </button>
+    <button class="secondary" onclick="location.reload()">
+        Book Again
+    </button>
+</div>
+<script>
+let selectedDate="";
+let selectedFoods=[];
+/* Moving No Button */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.left=
+    Math.random()*(window.innerWidth-120)+"px";
+    noBtn.style.top=
+    Math.random()*(window.innerHeight-80)+"px";
+});
+/* Yes */
+document.getElementById("yesBtn").onclick=()=>{
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+};
+/* Calendar */
+const calendar=document.getElementById("calendar");
+for(let i=1;i<=30;i++){
+    const day=document.createElement("div");
+    day.className="day";
+    day.textContent=i;
+    day.onclick=()=>{
+        document.querySelectorAll(".day")
+        .forEach(d=>d.classList.remove("selected"));
+        day.classList.add("selected");
+        selectedDate="June "+i+", 2026";
+        nextDate.classList.remove("hidden");
+    };
+    calendar.appendChild(day);
+}
+nextDate.onclick=()=>{
+    page2.classList.add("hidden");
+    page3.classList.remove("hidden");
+};
+/* Foods */
+const foodList=[
+"🥟 Momo",
+"🍜 Chowmein",
+"☕ Cold Coffee",
+"🍔 Burger",
+"🍕 Pizza",
+"🍣 Sushi",
+"🌮 Tacos",
+"🍟 French Fries",
+"🌯 Wraps",
+"🍗 Fried Chicken",
+"🍦 Ice Cream"
+];
+foodList.forEach(food=>{
+    foods.innerHTML+=`
+    <label class="food-item">
+        <input type="checkbox" value="${food}">
+        ${food}
+    </label>`;
+});
+/* Booking */
+bookBtn.onclick=()=>{
+    selectedFoods=[];
+    document.querySelectorAll(
+    "#foods input:checked")
+    .forEach(item=>{
+        selectedFoods.push(item.value);
+    });
+    if(selectedFoods.length===0){
+        alert("Please select at least one food!");
+        return;
+    }
+    cardDate.innerHTML=
+    "📅 Date: "+selectedDate;
+    cardFood.innerHTML=
+    "🍽️ Food:<br>"+selectedFoods.join("<br>");
+    page3.classList.add("hidden");
+    page4.classList.remove("hidden");
+};
+/* Download Card */
+function downloadCard(){
+    const text=
+`💌 DATE INVITATION
+Riya ❤️ Deepak
+Date: ${selectedDate}
+Food:
+${selectedFoods.join(", ")}
+Thank you for saying Yes ❤️
+With Love,
+Deepak ❤️`;
+    const blob=new Blob([text],{
+        type:"text/plain"
+    });
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="Riya_Deepak_Date_Invitation.txt";
+    a.click();
+}
+/* Floating Hearts */
+for(let i=0;i<25;i++){
+    const heart=document.createElement("div");
+    heart.className="hearts";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=
+    (15+Math.random()*20)+"px";
+    heart.style.animationDuration=
+    (5+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
